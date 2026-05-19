@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_28a63c729ace166a3b7f637e6cf0a547 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+bottom: 40px;
+left: 40px;
+width: 280px;
+height: 130px;
+background-color: white;
+border:2px solid grey;
+z-index:9999;
+font-size:14px;
+padding: 12px;
+border-radius: 6px;
+">
+<b>Technologiepfad</b><br><br>
+<span style="color:blue;">●</span> Dissolution<br>
+<span style="color:green;">●</span> Depolymerisation<br>
+<span style="color:red;">●</span> Thermochemische Konversion
+</div>
+    
+<div style="
+position: fixed; 
+bottom: 10px;
+left: 10px;
+z-index:9999;
+font-size:12px;
+background-color:white;
+padding:6px;
+border:1px solid grey;
+border-radius:4px;
+">
+<b>Author:</b> Neslihan Yildirim
+</div>
+    
+            <div class="folium-map" id="map_28a63c729ace166a3b7f637e6cf0a547" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_28a63c729ace166a3b7f637e6cf0a547 = L.map(
+                "map_28a63c729ace166a3b7f637e6cf0a547",
+                {
+                    center: [46.8, 8.2],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6635947a72b3af3eff8da08bedfd5c27 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6635947a72b3af3eff8da08bedfd5c27.addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var marker_8ca5825c1b4b015f99d78897d8fc970c = L.marker(
+                [47.4988, 8.7237],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_14c62a173e2c66b9aa8445070c168a07 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6b64337bf1edda29d3f36ce63e866ae2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_661c0f28f4be19c9acea35f9d805ca0e = $(`<div id="html_661c0f28f4be19c9acea35f9d805ca0e" style="width: 100.0%; height: 100.0%;">     <b>Worn Again Switzerland AG</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Winterthur (ZH)<br>     <b>Technologiepfad:</b> Dissolution<br>     <b>Feedstock:</b> Mischtextilien (Polycotton-Blends)<br>     <b>Output:</b> PET-Resin, Cellulose-Pulp<br>     <b>TRL:</b> 6–7     </div>`)[0];
+                popup_6b64337bf1edda29d3f36ce63e866ae2.setContent(html_661c0f28f4be19c9acea35f9d805ca0e);
+            
+        
+
+        marker_8ca5825c1b4b015f99d78897d8fc970c.bindPopup(popup_6b64337bf1edda29d3f36ce63e866ae2)
+        ;
+
+        
+    
+    
+            marker_8ca5825c1b4b015f99d78897d8fc970c.bindTooltip(
+                `<div>
+                     Worn Again Switzerland AG
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8ca5825c1b4b015f99d78897d8fc970c.setIcon(icon_14c62a173e2c66b9aa8445070c168a07);
+            
+    
+            var marker_9e26b6744d080ac4a503b8db526f0191 = L.marker(
+                [46.2522, 6.9469],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_4b415198790e2a1bc5cb842bbcfe5f1e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dd2eea1495b1ac945cf95108a958e581 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2ce07b54281406841a20034b783cc0cd = $(`<div id="html_2ce07b54281406841a20034b783cc0cd" style="width: 100.0%; height: 100.0%;">     <b>DePoly SA</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Sion / Monthey (VS)<br>     <b>Technologiepfad:</b> Depolymerisation<br>     <b>Feedstock:</b> PET, Polyester, verschmutzte Textilien<br>     <b>Output:</b> PTA + MEG (Monomere)<br>     <b>TRL:</b> 6–7     </div>`)[0];
+                popup_dd2eea1495b1ac945cf95108a958e581.setContent(html_2ce07b54281406841a20034b783cc0cd);
+            
+        
+
+        marker_9e26b6744d080ac4a503b8db526f0191.bindPopup(popup_dd2eea1495b1ac945cf95108a958e581)
+        ;
+
+        
+    
+    
+            marker_9e26b6744d080ac4a503b8db526f0191.bindTooltip(
+                `<div>
+                     DePoly SA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9e26b6744d080ac4a503b8db526f0191.setIcon(icon_4b415198790e2a1bc5cb842bbcfe5f1e);
+            
+    
+            var marker_c8bf0cb58418de6d5774bf302c5173eb = L.marker(
+                [46.0037, 8.9511],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_93516f6e63dba9c159d71418ae727246 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_013e73063f26084216342bc283c1b426 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6e76c5a8767a07a3e188cd9349f63f81 = $(`<div id="html_6e76c5a8767a07a3e188cd9349f63f81" style="width: 100.0%; height: 100.0%;">     <b>Gr3n SA</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Lugano / Chiasso (TI)<br>     <b>Technologiepfad:</b> Depolymerisation<br>     <b>Feedstock:</b> PET-Flaschen, Verpackungen, Textilien<br>     <b>Output:</b> PTA + MEG (rPET)<br>     <b>TRL:</b> 6–7     </div>`)[0];
+                popup_013e73063f26084216342bc283c1b426.setContent(html_6e76c5a8767a07a3e188cd9349f63f81);
+            
+        
+
+        marker_c8bf0cb58418de6d5774bf302c5173eb.bindPopup(popup_013e73063f26084216342bc283c1b426)
+        ;
+
+        
+    
+    
+            marker_c8bf0cb58418de6d5774bf302c5173eb.bindTooltip(
+                `<div>
+                     Gr3n SA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c8bf0cb58418de6d5774bf302c5173eb.setIcon(icon_93516f6e63dba9c159d71418ae727246);
+            
+    
+            var marker_8d48074994e80f7018d8966dc6aa0793 = L.marker(
+                [47.555, 7.52],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_f57ff0c0f56cde515754354f742cfd35 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_90de7efb9dc7ea7a1cbed6279a34da7e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0fa8834b8b58cc382ca337cb1884f448 = $(`<div id="html_0fa8834b8b58cc382ca337cb1884f448" style="width: 100.0%; height: 100.0%;">     <b>Sulzer Chemtech AG</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Allschwil / Winterthur (AG / ZH)<br>     <b>Technologiepfad:</b> Depolymerisation<br>     <b>Feedstock:</b> PS-Abfälle, Styrolfraktionen<br>     <b>Output:</b> Styrol-Monomer, gereinigte Öle<br>     <b>TRL:</b> 8–9     </div>`)[0];
+                popup_90de7efb9dc7ea7a1cbed6279a34da7e.setContent(html_0fa8834b8b58cc382ca337cb1884f448);
+            
+        
+
+        marker_8d48074994e80f7018d8966dc6aa0793.bindPopup(popup_90de7efb9dc7ea7a1cbed6279a34da7e)
+        ;
+
+        
+    
+    
+            marker_8d48074994e80f7018d8966dc6aa0793.bindTooltip(
+                `<div>
+                     Sulzer Chemtech AG
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8d48074994e80f7018d8966dc6aa0793.setIcon(icon_f57ff0c0f56cde515754354f742cfd35);
+            
+    
+            var marker_f212a4b668dd8ab8f09d0914accdd864 = L.marker(
+                [47.331, 9.4097],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_4edf7be158eaa5c4ce6141fb8e9fe61b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_02b303f9ebeadcc4c83e843c2aa836b7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_106f6e9a87d22cbd3ae632b141a161e0 = $(`<div id="html_106f6e9a87d22cbd3ae632b141a161e0" style="width: 100.0%; height: 100.0%;">     <b>enespa AG</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Appenzell (AI)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> Gemischte Kunststoffe, Altreifen<br>     <b>Output:</b> Pyrolyseöl, rCB, Pyrolysegas<br>     <b>TRL:</b> 7–8     </div>`)[0];
+                popup_02b303f9ebeadcc4c83e843c2aa836b7.setContent(html_106f6e9a87d22cbd3ae632b141a161e0);
+            
+        
+
+        marker_f212a4b668dd8ab8f09d0914accdd864.bindPopup(popup_02b303f9ebeadcc4c83e843c2aa836b7)
+        ;
+
+        
+    
+    
+            marker_f212a4b668dd8ab8f09d0914accdd864.bindTooltip(
+                `<div>
+                     enespa AG
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f212a4b668dd8ab8f09d0914accdd864.setIcon(icon_4edf7be158eaa5c4ce6141fb8e9fe61b);
+            
+    
+            var marker_0e3a1ef2fcec5898b9a640356d55cca6 = L.marker(
+                [47.4415, 7.0066],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_624c1b0874b42485010ed438885c5aff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_295b1bb72ad7f52b037e5653feb1cf68 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1eb13e91d816b67985036691583ebd85 = $(`<div id="html_1eb13e91d816b67985036691583ebd85" style="width: 100.0%; height: 100.0%;">     <b>HVO SA (HVO Swiss)</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Bure (JU)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> Nicht-recycelbare Kunststoffe<br>     <b>Output:</b> Drop-in Fuels<br>     <b>TRL:</b> 7–8     </div>`)[0];
+                popup_295b1bb72ad7f52b037e5653feb1cf68.setContent(html_1eb13e91d816b67985036691583ebd85);
+            
+        
+
+        marker_0e3a1ef2fcec5898b9a640356d55cca6.bindPopup(popup_295b1bb72ad7f52b037e5653feb1cf68)
+        ;
+
+        
+    
+    
+            marker_0e3a1ef2fcec5898b9a640356d55cca6.bindTooltip(
+                `<div>
+                     HVO SA (HVO Swiss)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0e3a1ef2fcec5898b9a640356d55cca6.setIcon(icon_624c1b0874b42485010ed438885c5aff);
+            
+    
+            var marker_7109682a7413a77fc9b445d0cb89961b = L.marker(
+                [46.88, 7.04],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_671f4a5b19c6c21dd5c93ee266f37ea3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5eedd22241bb5f121d7d61448e9498be = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_da0ccbfff8c19d7f39678cc3345d6732 = $(`<div id="html_da0ccbfff8c19d7f39678cc3345d6732" style="width: 100.0%; height: 100.0%;">     <b>Greenlina SA</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Avenches (FR)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> Gemischte Kunststoffe, Altreifen, Biomasse<br>     <b>Output:</b> Pyrolyseöl, Synthesegas<br>     <b>TRL:</b> 6–7     </div>`)[0];
+                popup_5eedd22241bb5f121d7d61448e9498be.setContent(html_da0ccbfff8c19d7f39678cc3345d6732);
+            
+        
+
+        marker_7109682a7413a77fc9b445d0cb89961b.bindPopup(popup_5eedd22241bb5f121d7d61448e9498be)
+        ;
+
+        
+    
+    
+            marker_7109682a7413a77fc9b445d0cb89961b.bindTooltip(
+                `<div>
+                     Greenlina SA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7109682a7413a77fc9b445d0cb89961b.setIcon(icon_671f4a5b19c6c21dd5c93ee266f37ea3);
+            
+    
+            var marker_768de010b89ce53732a29682f5afe2df = L.marker(
+                [47.515, 7.69],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_bd3230e893e620d14df2345a3b12fbad = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_604b473402c596d40556f799f3bda037 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3d1fffbaff9aa7c4f36540bec66e0b1c = $(`<div id="html_3d1fffbaff9aa7c4f36540bec66e0b1c" style="width: 100.0%; height: 100.0%;">     <b>BUSS ChemTech AG</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Pratteln (BL)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> Gemischte Kunststoffe (PE, PP, PS)<br>     <b>Output:</b> Pyrolyseöl, naphtha-grade<br>     <b>TRL:</b> 8–9     </div>`)[0];
+                popup_604b473402c596d40556f799f3bda037.setContent(html_3d1fffbaff9aa7c4f36540bec66e0b1c);
+            
+        
+
+        marker_768de010b89ce53732a29682f5afe2df.bindPopup(popup_604b473402c596d40556f799f3bda037)
+        ;
+
+        
+    
+    
+            marker_768de010b89ce53732a29682f5afe2df.bindTooltip(
+                `<div>
+                     BUSS ChemTech AG
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_768de010b89ce53732a29682f5afe2df.setIcon(icon_bd3230e893e620d14df2345a3b12fbad);
+            
+    
+            var marker_cf92557d3a707802222d8b92cbb742d4 = L.marker(
+                [47.416, 8.085],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_75916dfe3a9cc63849bf0a4656e9c875 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_89de4bc51ed628be4100e1314cda9edb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5dfacaea3c8593089b8afbdd6e7d2b9f = $(`<div id="html_5dfacaea3c8593089b8afbdd6e7d2b9f" style="width: 100.0%; height: 100.0%;">     <b>Stavolt AG</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Biberstein / Buchs (AG)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> Gemischte Kunststoffabfälle<br>     <b>Output:</b> Pyrolyseöl<br>     <b>TRL:</b> 3–4     </div>`)[0];
+                popup_89de4bc51ed628be4100e1314cda9edb.setContent(html_5dfacaea3c8593089b8afbdd6e7d2b9f);
+            
+        
+
+        marker_cf92557d3a707802222d8b92cbb742d4.bindPopup(popup_89de4bc51ed628be4100e1314cda9edb)
+        ;
+
+        
+    
+    
+            marker_cf92557d3a707802222d8b92cbb742d4.bindTooltip(
+                `<div>
+                     Stavolt AG
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cf92557d3a707802222d8b92cbb742d4.setIcon(icon_75916dfe3a9cc63849bf0a4656e9c875);
+            
+    
+            var marker_7c0ebce87a20e75d24a004ac2e2c7ec6 = L.marker(
+                [46.535, 6.555],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_008e2059e0a4b8cea5c990b5bebd9ed8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_db0be7d9c6a18be14f563dcf9af19626 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9f65ff86e4ad73c1e24caf8fc8131a1f = $(`<div id="html_9f65ff86e4ad73c1e24caf8fc8131a1f" style="width: 100.0%; height: 100.0%;">     <b>Composite Recycling Sàrl</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Ecublens (VD)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> GFK, CFK<br>     <b>Output:</b> Rezyklierte Glas- und Kohlenstofffasern<br>     <b>TRL:</b> 7–8     </div>`)[0];
+                popup_db0be7d9c6a18be14f563dcf9af19626.setContent(html_9f65ff86e4ad73c1e24caf8fc8131a1f);
+            
+        
+
+        marker_7c0ebce87a20e75d24a004ac2e2c7ec6.bindPopup(popup_db0be7d9c6a18be14f563dcf9af19626)
+        ;
+
+        
+    
+    
+            marker_7c0ebce87a20e75d24a004ac2e2c7ec6.bindTooltip(
+                `<div>
+                     Composite Recycling Sàrl
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7c0ebce87a20e75d24a004ac2e2c7ec6.setIcon(icon_008e2059e0a4b8cea5c990b5bebd9ed8);
+            
+    
+            var marker_cb35b492730771d3eefb27910abc36d3 = L.marker(
+                [46.515, 6.65],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_8b28bee9d39bb075b8cee63296c96c17 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c597953a01ad989f94c7b69e9335dd34 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_322461804cdaa8fd4692e6eff44ac6db = $(`<div id="html_322461804cdaa8fd4692e6eff44ac6db" style="width: 100.0%; height: 100.0%;">     <b>Plastogaz SA</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Lausanne (VD)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> Gemischte, unsortierte Kunststoffe<br>     <b>Output:</b> Methan, Kraftstoffe<br>     <b>TRL:</b> 5–6     </div>`)[0];
+                popup_c597953a01ad989f94c7b69e9335dd34.setContent(html_322461804cdaa8fd4692e6eff44ac6db);
+            
+        
+
+        marker_cb35b492730771d3eefb27910abc36d3.bindPopup(popup_c597953a01ad989f94c7b69e9335dd34)
+        ;
+
+        
+    
+    
+            marker_cb35b492730771d3eefb27910abc36d3.bindTooltip(
+                `<div>
+                     Plastogaz SA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cb35b492730771d3eefb27910abc36d3.setIcon(icon_8b28bee9d39bb075b8cee63296c96c17);
+            
+    
+            var marker_8d2d9415d877f5e2ae857b64cd74d4ad = L.marker(
+                [47.1815, 7.5624],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_0e04df8da87d82357c9011729f192d83 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8315e094e9176f3f129aafb833b259f4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9ff62cb6dedeffe06fd34944b167aa15 = $(`<div id="html_9ff62cb6dedeffe06fd34944b167aa15" style="width: 100.0%; height: 100.0%;">     <b>Grensol AG</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Biberist (SO)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> ASR, Mischabfälle<br>     <b>Output:</b> Wasserstoff, Industrieruss<br>     <b>TRL:</b> 5–6     </div>`)[0];
+                popup_8315e094e9176f3f129aafb833b259f4.setContent(html_9ff62cb6dedeffe06fd34944b167aa15);
+            
+        
+
+        marker_8d2d9415d877f5e2ae857b64cd74d4ad.bindPopup(popup_8315e094e9176f3f129aafb833b259f4)
+        ;
+
+        
+    
+    
+            marker_8d2d9415d877f5e2ae857b64cd74d4ad.bindTooltip(
+                `<div>
+                     Grensol AG
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8d2d9415d877f5e2ae857b64cd74d4ad.setIcon(icon_0e04df8da87d82357c9011729f192d83);
+            
+    
+            var marker_3d77a58aa84fef62f92d0824f200b8b7 = L.marker(
+                [47.59, 7.665],
+                {
+}
+            ).addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+            var icon_3c28b4ce4b0f00ea6d4f3741e634527a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af92cabd308579750e159a84512c9864 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0543868844201305a190c949aea18226 = $(`<div id="html_0543868844201305a190c949aea18226" style="width: 100.0%; height: 100.0%;">     <b>Microwave Solutions GmbH</b><br>     <hr style="margin:4px;">     <b>Standort:</b> Riehen (BS)<br>     <b>Technologiepfad:</b> Thermochemische Konversion<br>     <b>Feedstock:</b> Verbundwerkstoffe, Polymere<br>     <b>Output:</b> Prozessgase, Basischemikalien<br>     <b>TRL:</b> 4–5     </div>`)[0];
+                popup_af92cabd308579750e159a84512c9864.setContent(html_0543868844201305a190c949aea18226);
+            
+        
+
+        marker_3d77a58aa84fef62f92d0824f200b8b7.bindPopup(popup_af92cabd308579750e159a84512c9864)
+        ;
+
+        
+    
+    
+            marker_3d77a58aa84fef62f92d0824f200b8b7.bindTooltip(
+                `<div>
+                     Microwave Solutions GmbH
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3d77a58aa84fef62f92d0824f200b8b7.setIcon(icon_3c28b4ce4b0f00ea6d4f3741e634527a);
+            
+    
+            tile_layer_6635947a72b3af3eff8da08bedfd5c27.addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+                marker_8ca5825c1b4b015f99d78897d8fc970c.setIcon(icon_14c62a173e2c66b9aa8445070c168a07);
+            
+    
+                marker_9e26b6744d080ac4a503b8db526f0191.setIcon(icon_4b415198790e2a1bc5cb842bbcfe5f1e);
+            
+    
+                marker_c8bf0cb58418de6d5774bf302c5173eb.setIcon(icon_93516f6e63dba9c159d71418ae727246);
+            
+    
+                marker_8d48074994e80f7018d8966dc6aa0793.setIcon(icon_f57ff0c0f56cde515754354f742cfd35);
+            
+    
+                marker_f212a4b668dd8ab8f09d0914accdd864.setIcon(icon_4edf7be158eaa5c4ce6141fb8e9fe61b);
+            
+    
+                marker_0e3a1ef2fcec5898b9a640356d55cca6.setIcon(icon_624c1b0874b42485010ed438885c5aff);
+            
+    
+                marker_7109682a7413a77fc9b445d0cb89961b.setIcon(icon_671f4a5b19c6c21dd5c93ee266f37ea3);
+            
+    
+                marker_768de010b89ce53732a29682f5afe2df.setIcon(icon_bd3230e893e620d14df2345a3b12fbad);
+            
+    
+                marker_cf92557d3a707802222d8b92cbb742d4.setIcon(icon_75916dfe3a9cc63849bf0a4656e9c875);
+            
+    
+                marker_7c0ebce87a20e75d24a004ac2e2c7ec6.setIcon(icon_008e2059e0a4b8cea5c990b5bebd9ed8);
+            
+    
+                marker_cb35b492730771d3eefb27910abc36d3.setIcon(icon_8b28bee9d39bb075b8cee63296c96c17);
+            
+    
+                marker_8d2d9415d877f5e2ae857b64cd74d4ad.setIcon(icon_0e04df8da87d82357c9011729f192d83);
+            
+    
+                marker_3d77a58aa84fef62f92d0824f200b8b7.setIcon(icon_3c28b4ce4b0f00ea6d4f3741e634527a);
+            
+    
+            tile_layer_6635947a72b3af3eff8da08bedfd5c27.addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+                marker_8ca5825c1b4b015f99d78897d8fc970c.setIcon(icon_14c62a173e2c66b9aa8445070c168a07);
+            
+    
+                marker_9e26b6744d080ac4a503b8db526f0191.setIcon(icon_4b415198790e2a1bc5cb842bbcfe5f1e);
+            
+    
+                marker_c8bf0cb58418de6d5774bf302c5173eb.setIcon(icon_93516f6e63dba9c159d71418ae727246);
+            
+    
+                marker_8d48074994e80f7018d8966dc6aa0793.setIcon(icon_f57ff0c0f56cde515754354f742cfd35);
+            
+    
+                marker_f212a4b668dd8ab8f09d0914accdd864.setIcon(icon_4edf7be158eaa5c4ce6141fb8e9fe61b);
+            
+    
+                marker_0e3a1ef2fcec5898b9a640356d55cca6.setIcon(icon_624c1b0874b42485010ed438885c5aff);
+            
+    
+                marker_7109682a7413a77fc9b445d0cb89961b.setIcon(icon_671f4a5b19c6c21dd5c93ee266f37ea3);
+            
+    
+                marker_768de010b89ce53732a29682f5afe2df.setIcon(icon_bd3230e893e620d14df2345a3b12fbad);
+            
+    
+                marker_cf92557d3a707802222d8b92cbb742d4.setIcon(icon_75916dfe3a9cc63849bf0a4656e9c875);
+            
+    
+                marker_7c0ebce87a20e75d24a004ac2e2c7ec6.setIcon(icon_008e2059e0a4b8cea5c990b5bebd9ed8);
+            
+    
+                marker_cb35b492730771d3eefb27910abc36d3.setIcon(icon_8b28bee9d39bb075b8cee63296c96c17);
+            
+    
+                marker_8d2d9415d877f5e2ae857b64cd74d4ad.setIcon(icon_0e04df8da87d82357c9011729f192d83);
+            
+    
+                marker_3d77a58aa84fef62f92d0824f200b8b7.setIcon(icon_3c28b4ce4b0f00ea6d4f3741e634527a);
+            
+    
+            tile_layer_6635947a72b3af3eff8da08bedfd5c27.addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+                marker_8ca5825c1b4b015f99d78897d8fc970c.setIcon(icon_14c62a173e2c66b9aa8445070c168a07);
+            
+    
+                marker_9e26b6744d080ac4a503b8db526f0191.setIcon(icon_4b415198790e2a1bc5cb842bbcfe5f1e);
+            
+    
+                marker_c8bf0cb58418de6d5774bf302c5173eb.setIcon(icon_93516f6e63dba9c159d71418ae727246);
+            
+    
+                marker_8d48074994e80f7018d8966dc6aa0793.setIcon(icon_f57ff0c0f56cde515754354f742cfd35);
+            
+    
+                marker_f212a4b668dd8ab8f09d0914accdd864.setIcon(icon_4edf7be158eaa5c4ce6141fb8e9fe61b);
+            
+    
+                marker_0e3a1ef2fcec5898b9a640356d55cca6.setIcon(icon_624c1b0874b42485010ed438885c5aff);
+            
+    
+                marker_7109682a7413a77fc9b445d0cb89961b.setIcon(icon_671f4a5b19c6c21dd5c93ee266f37ea3);
+            
+    
+                marker_768de010b89ce53732a29682f5afe2df.setIcon(icon_bd3230e893e620d14df2345a3b12fbad);
+            
+    
+                marker_cf92557d3a707802222d8b92cbb742d4.setIcon(icon_75916dfe3a9cc63849bf0a4656e9c875);
+            
+    
+                marker_7c0ebce87a20e75d24a004ac2e2c7ec6.setIcon(icon_008e2059e0a4b8cea5c990b5bebd9ed8);
+            
+    
+                marker_cb35b492730771d3eefb27910abc36d3.setIcon(icon_8b28bee9d39bb075b8cee63296c96c17);
+            
+    
+                marker_8d2d9415d877f5e2ae857b64cd74d4ad.setIcon(icon_0e04df8da87d82357c9011729f192d83);
+            
+    
+                marker_3d77a58aa84fef62f92d0824f200b8b7.setIcon(icon_3c28b4ce4b0f00ea6d4f3741e634527a);
+            
+    
+            tile_layer_6635947a72b3af3eff8da08bedfd5c27.addTo(map_28a63c729ace166a3b7f637e6cf0a547);
+        
+    
+                marker_8ca5825c1b4b015f99d78897d8fc970c.setIcon(icon_14c62a173e2c66b9aa8445070c168a07);
+            
+    
+                marker_9e26b6744d080ac4a503b8db526f0191.setIcon(icon_4b415198790e2a1bc5cb842bbcfe5f1e);
+            
+    
+                marker_c8bf0cb58418de6d5774bf302c5173eb.setIcon(icon_93516f6e63dba9c159d71418ae727246);
+            
+    
+                marker_8d48074994e80f7018d8966dc6aa0793.setIcon(icon_f57ff0c0f56cde515754354f742cfd35);
+            
+    
+                marker_f212a4b668dd8ab8f09d0914accdd864.setIcon(icon_4edf7be158eaa5c4ce6141fb8e9fe61b);
+            
+    
+                marker_0e3a1ef2fcec5898b9a640356d55cca6.setIcon(icon_624c1b0874b42485010ed438885c5aff);
+            
+    
+                marker_7109682a7413a77fc9b445d0cb89961b.setIcon(icon_671f4a5b19c6c21dd5c93ee266f37ea3);
+            
+    
+                marker_768de010b89ce53732a29682f5afe2df.setIcon(icon_bd3230e893e620d14df2345a3b12fbad);
+            
+    
+                marker_cf92557d3a707802222d8b92cbb742d4.setIcon(icon_75916dfe3a9cc63849bf0a4656e9c875);
+            
+    
+                marker_7c0ebce87a20e75d24a004ac2e2c7ec6.setIcon(icon_008e2059e0a4b8cea5c990b5bebd9ed8);
+            
+    
+                marker_cb35b492730771d3eefb27910abc36d3.setIcon(icon_8b28bee9d39bb075b8cee63296c96c17);
+            
+    
+                marker_8d2d9415d877f5e2ae857b64cd74d4ad.setIcon(icon_0e04df8da87d82357c9011729f192d83);
+            
+    
+                marker_3d77a58aa84fef62f92d0824f200b8b7.setIcon(icon_3c28b4ce4b0f00ea6d4f3741e634527a);
+            
+</script>
+</html>
